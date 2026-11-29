@@ -169,7 +169,7 @@ scale slider {
 
 /* ---- Mission Control --------------------------------------------------------------------- */
 window.dos-overview { background: rgba(8, 8, 14, 0.90); }
-.dos-overview-root { padding: 28px 36px; color: @dos_text; }
+.dos-overview-root { padding: 28px 36px; color: @dos_text; background: rgba(8, 8, 14, 0.90); }
 .dos-mc-column {
   background: rgba(255, 255, 255, 0.05); border: 2px solid transparent;
   border-radius: 18px; padding: 16px;
