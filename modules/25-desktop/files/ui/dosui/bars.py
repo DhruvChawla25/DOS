@@ -43,6 +43,7 @@ class TopBar(Gtk.Window):
         self.monitor = monitor
         make_layer(self, L.Layer.TOP, monitor, anchors=("top", "left", "right"), exclusive="auto",
                    namespace="dos-topbar")
+        add_class(self, "dos-topbar-window")
         bar = Gtk.Box(orientation=H, spacing=2)
         add_class(bar, "dos-topbar")
         self.add(bar)
@@ -166,6 +167,7 @@ class TaskBar(Gtk.Window):
         self.monitor = monitor
         make_layer(self, L.Layer.TOP, monitor, anchors=("bottom", "left", "right"), exclusive="auto",
                    namespace="dos-taskbar")
+        add_class(self, "dos-topbar-window")
         bar = Gtk.Box(orientation=H, spacing=4)
         add_class(bar, "dos-taskbar")
         self.add(bar)

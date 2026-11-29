@@ -14,6 +14,18 @@ DEFAULT_PINS = [
     "com.heroicgameslauncher.hgl.desktop", "heroic.desktop",
 ]
 
+# Helper entries that only clutter the Start menu.
+HIDDEN = {
+    "org.codeberg.dnkl.foot-server.desktop", "org.codeberg.dnkl.footclient.desktop",
+    "org.codeberg.dnkl.foot.desktop", "foot.desktop", "footclient.desktop", "foot-server.desktop",
+    "thunar-bulk-rename.desktop", "thunar-settings.desktop", "thunar-volman-settings.desktop",
+    "avahi-discover.desktop", "bssh.desktop", "bvnc.desktop", "qv4l2.desktop", "qvidcap.desktop",
+    "lstopo.desktop", "cmake-gui.desktop", "jconsole-java-openjdk.desktop", "jshell-java-openjdk.desktop",
+    "java-java-openjdk.desktop", "nm-connection-editor.desktop", "electron.desktop",
+    "rofi.desktop", "rofi-theme-selector.desktop", "xgps.desktop", "xgpsspeed.desktop",
+    "mpv.desktop", "vim.desktop", "nvim.desktop", "htop.desktop", "btop.desktop",
+}
+
 _by_id = {}
 _by_wmclass = {}
 
@@ -28,7 +40,8 @@ def desktop_app(app_id):
 
 def all_apps():
     """Visible apps sorted by name."""
-    apps = [a for a in Gio.AppInfo.get_all() if a.should_show()]
+    apps = [a for a in Gio.AppInfo.get_all() if a.should_show() and a.get_id() not in HIDDEN
+            and not (a.get_id() or "").startswith(("java-", "jconsole", "jshell"))]
     apps.sort(key=lambda a: a.get_display_name().lower())
     return apps
 
@@ -66,6 +79,8 @@ def for_window(app_id, wm_class=""):
 
 
 def window_name(app_id, wm_class, title):
+    if app_id == "dos-ui":
+        return "Settings"
     app = for_window(app_id, wm_class)
     if app:
         return app.get_display_name()
@@ -77,6 +92,8 @@ def window_name(app_id, wm_class, title):
 def icon_for_window(app_id, wm_class=""):
     if app_id == "dos-shell":
         return Gio.ThemedIcon.new("utilities-terminal")
+    if app_id == "dos-ui":
+        return Gio.ThemedIcon.new("preferences-system")
     app = for_window(app_id, wm_class)
     if app and app.get_icon():
         return app.get_icon()

@@ -8,7 +8,12 @@
 
 * { font-family: "Inter", "Noto Sans", sans-serif; }
 
-window.background, .dos-popup-window, .dos-backdrop { background: transparent; }
+window.background, window.dos-popup-window, window.dos-backdrop,
+window.dos-topbar-window, window.dos-desktop-window { background: transparent; }
+/* Layer-shell windows have no frame: drop GTK's window shadow. */
+window.dos-popup-window decoration, window.dos-backdrop decoration, window.dos-overview decoration {
+  box-shadow: none; border: none; margin: 0; background: transparent;
+}
 
 /* ---- Top bar ---------------------------------------------------------------- */
 .dos-topbar {
@@ -70,8 +75,8 @@ window.background, .dos-popup-window, .dos-backdrop { background: transparent; }
   border: 1px solid @dos_line;
   border-radius: 16px;
   padding: 14px;
-  margin: 2px 6px 10px 6px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  margin: 2px 2px 2px 2px;
+  box-shadow: none;
 }
 .dos-title { font-size: 15px; font-weight: 700; color: @dos_text; }
 .dos-big { font-size: 26px; font-weight: 800; color: @dos_text; }
@@ -163,7 +168,7 @@ scale slider {
 }
 
 /* ---- Mission Control --------------------------------------------------------------------- */
-.dos-overview { background: rgba(8, 8, 14, 0.86); }
+window.dos-overview { background: rgba(8, 8, 14, 0.90); }
 .dos-overview-root { padding: 28px 36px; color: @dos_text; }
 .dos-mc-column {
   background: rgba(255, 255, 255, 0.05); border: 2px solid transparent;
@@ -182,7 +187,7 @@ scale slider {
 .dos-mc-card.focused { border-left: 3px solid @dos_accent; }
 
 /* ---- Settings window ------------------------------------------------------------------------ */
-.dos-settings, .dos-settings scrolledwindow, .dos-settings viewport { background: #1c1c21; color: @dos_text; }
+window.dos-settings, .dos-settings scrolledwindow, .dos-settings viewport { background: #1c1c21; color: @dos_text; }
 .dos-sidebar { background: #25252b; padding: 10px 6px; border-right: 1px solid @dos_line; }
 .dos-sidebar row { border-radius: 8px; margin: 1px 4px; }
 .dos-sidebar row:selected { background: @dos_accent; color: white; }

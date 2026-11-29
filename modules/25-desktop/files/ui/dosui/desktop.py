@@ -14,7 +14,7 @@ CELL_W, CELL_H = 100, 96
 FEATURES = [
     ("wifi", "Wi-Fi", "network-wireless"),
     ("bluetooth", "Bluetooth", "bluetooth"),
-    ("control", "Control Centre", "preferences-system"),
+    ("control", "Control Centre", "preferences-desktop"),
     ("overview", "Mission Control", "preferences-system-windows"),
     ("displays", "Displays", "preferences-desktop-display"),
     ("wallpaper", "Wallpaper", "preferences-desktop-wallpaper"),
@@ -115,6 +115,7 @@ class Desktop(Gtk.Window):
         self.with_icons = with_icons
         make_layer(self, L.Layer.BACKGROUND, monitor, anchors=("top", "bottom", "left", "right"),
                    exclusive=-1, namespace="dos-desktop")
+        add_class(self, "dos-desktop-window")
         self.overlay = Gtk.Overlay()
         self.area = Gtk.DrawingArea()
         self.area.connect("draw", self._draw)
