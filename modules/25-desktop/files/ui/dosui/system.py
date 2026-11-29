@@ -12,12 +12,15 @@ COMMANDS = "/usr/local/share/dos/commands"
 CONFIG = os.path.join(GLib.get_user_config_dir(), "dos")
 
 
-def run(argv, callback=None, stdin=None):
-    """Run argv; callback(ok, stdout) on the main loop. Missing programs give (False, "")."""
+def run(argv, callback=None, stdin=None, limit=10):
+    """Run argv; callback(ok, stdout) on the main loop. Missing programs give (False, "").
+    Killed after `limit` seconds (bluetoothctl, for one, waits forever without bluetoothd)."""
     if not shutil.which(argv[0]):
         if callback:
-            GLib.idle_add(callback, False, "")
+            GLib.idle_add(_idle, callback, False, "")
         return
+    if limit and shutil.which("timeout"):
+        argv = ["timeout", "-k", "2", str(limit), *argv]
     flags = Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE
     if stdin is not None:
         flags |= Gio.SubprocessFlags.STDIN_PIPE
@@ -25,7 +28,7 @@ def run(argv, callback=None, stdin=None):
         proc = Gio.Subprocess.new(argv, flags)
     except GLib.Error:
         if callback:
-            GLib.idle_add(callback, False, "")
+            GLib.idle_add(_idle, callback, False, "")
         return
 
     def done(p, res):
@@ -37,6 +40,11 @@ def run(argv, callback=None, stdin=None):
             callback(p.get_successful(), out or "")
 
     proc.communicate_utf8_async(stdin, None, done)
+
+
+def _idle(cb, *args):
+    cb(*args)
+    return False
 
 
 def spawn(argv):
@@ -106,7 +114,7 @@ def wifi_networks(callback, rescan=False):
                     nets[ssid] = net
             callback(sorted(nets.values(), key=lambda n: (not n["active"], -n["signal"])))
         run(["nmcli", "-t", "-f", "ACTIVE,SSID,SIGNAL,SECURITY", "dev", "wifi", "list",
-             "--rescan", "yes" if rescan else "auto"], got_list)
+             "--rescan", "yes" if rescan else "auto"], got_list, limit=25)
     run(["nmcli", "-t", "-f", "NAME,TYPE", "connection", "show"], got_known)
 
 
@@ -118,11 +126,11 @@ def wifi_connect(ssid, password=None, callback=None):
     argv = ["nmcli", "--wait", "30", "dev", "wifi", "connect", ssid]
     if password:
         argv += ["password", password]
-    run(argv, callback)
+    run(argv, callback, limit=40)
 
 
 def wifi_connect_known(ssid, callback=None):
-    run(["nmcli", "--wait", "30", "connection", "up", "id", ssid], callback)
+    run(["nmcli", "--wait", "30", "connection", "up", "id", ssid], callback, limit=40)
 
 
 def wifi_disconnect(callback=None):
@@ -206,13 +214,13 @@ def bt_set(powered, callback=None):
 
 
 def bt_scan(seconds=10, callback=None):
-    run(["bluetoothctl", "--timeout", str(seconds), "scan", "on"], callback)
+    run(["bluetoothctl", "--timeout", str(seconds), "scan", "on"], callback, limit=seconds + 5)
 
 
 def bt_connect(mac, paired, callback=None):
     """Connect; a new device is paired and trusted first (it reconnects by itself later)."""
     def connect(*_):
-        run(["bluetoothctl", "--timeout", "15", "connect", mac], callback)
+        run(["bluetoothctl", "--timeout", "15", "connect", mac], callback, limit=20)
 
     if paired:
         connect()
@@ -227,7 +235,7 @@ def bt_connect(mac, paired, callback=None):
                 callback(False, out)
             return
         run(["bluetoothctl", "trust", mac], trusted)
-    run(["bluetoothctl", "--timeout", "25", "pair", mac], paired_done)
+    run(["bluetoothctl", "--timeout", "25", "pair", mac], paired_done, limit=30)
 
 
 def bt_disconnect(mac, callback=None):

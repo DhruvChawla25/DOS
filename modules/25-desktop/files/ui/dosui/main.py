@@ -328,7 +328,7 @@ def serve(app):
             except OSError:
                 pass
         return True
-    GLib.io_add_watch(srv.fileno(), GLib.IO_IN, on_conn)
+    GLib.io_add_watch(srv.fileno(), GLib.PRIORITY_DEFAULT, GLib.IO_IN, on_conn)
     return srv
 
 

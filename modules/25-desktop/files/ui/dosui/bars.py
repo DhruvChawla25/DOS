@@ -18,18 +18,22 @@ def logo(size):
     return img
 
 
+def _x_in_window(widget):
+    """The widget's x inside its window (PyGObject returns (x, y) or (ok, x, y))."""
+    r = widget.translate_coordinates(widget.get_toplevel(), 0, 0)
+    if not r:
+        return widget.get_allocation().x
+    return r[-2]
+
+
 def right_edge(widget):
     """Distance from the widget's right edge to the screen's right edge."""
     win = widget.get_toplevel()
-    alloc = widget.get_allocation()
-    x, _ = widget.translate_coordinates(win, 0, 0) or (alloc.x, 0)
-    return max(4, win.get_allocated_width() - (x + alloc.width) - 4)
+    return max(4, win.get_allocated_width() - (_x_in_window(widget) + widget.get_allocated_width()) - 4)
 
 
 def left_edge(widget):
-    win = widget.get_toplevel()
-    x, _ = widget.translate_coordinates(win, 0, 0) or (0, 0)
-    return max(4, x - 4)
+    return max(4, _x_in_window(widget) - 4)
 
 
 class TopBar(Gtk.Window):

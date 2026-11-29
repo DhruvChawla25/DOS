@@ -44,7 +44,9 @@ def wallpaper_pixbuf(path, w, h):
             pb = scaled.new_subpixbuf((nw - w) // 2, (nh - h) // 2, w, h)
         except GLib.Error:
             pb = None
-    _cache.clear()
+    # One entry per screen size; drop the old picture's entries.
+    for k in [k for k in _cache if k[0] != path]:
+        del _cache[k]
     _cache[key] = pb
     return pb
 
