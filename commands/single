@@ -16,5 +16,11 @@ while IFS= read -r o; do
   [[ -n $o ]] && cmd+="; output $o disable"
 done < <(jq -r --arg p "$panel" '.[] | select(.name | test($p) | not) | .name' <<<"$outs")
 
+# Remember the choice (the desktop's Displays panel and kanshi read it) and
+# stop mirroring if it was on.
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/dos"
+echo "single" > "${XDG_CONFIG_HOME:-$HOME/.config}/dos/display-mode"
+pkill -x wl-mirror 2>/dev/null || true
+
 swaymsg -q "$cmd" || die "sway refused the change"
 echo "Laptop screen only."

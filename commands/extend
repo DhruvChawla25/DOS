@@ -35,6 +35,12 @@ case $side in
     ey=0; iy=$eh ;;
 esac
 
+# Remember the choice (the desktop's Displays panel and kanshi read it) and
+# stop mirroring if it was on.
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/dos"
+echo "extend $side" > "${XDG_CONFIG_HOME:-$HOME/.config}/dos/display-mode"
+pkill -x wl-mirror 2>/dev/null || true
+
 swaymsg -q "output $int position $ix $iy; output $ext position $ex $ey" \
   || die "sway refused the new layout"
 case $side in above) where="above" ;; *) where="$side of" ;; esac

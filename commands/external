@@ -14,5 +14,11 @@ ext=$(jq -r --arg p "$panel" 'first(.[] | select(.name | test($p) | not) | .name
 # Monitor on first, then the panel off; sway moves its workspaces over.
 cmd="output $ext enable; output $ext position 0 0"
 [[ -n $int ]] && cmd+="; output $int disable"
+# Remember the choice (the desktop's Displays panel and kanshi read it) and
+# stop mirroring if it was on.
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/dos"
+echo "external" > "${XDG_CONFIG_HOME:-$HOME/.config}/dos/display-mode"
+pkill -x wl-mirror 2>/dev/null || true
+
 swaymsg -q "$cmd" || die "sway refused the change"
 echo "External monitor only ($ext). Unplug it, or type 'single', to get the laptop screen back."

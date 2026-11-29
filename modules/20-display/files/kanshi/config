@@ -1,6 +1,7 @@
 # DOS kanshi config. Installed by modules/20-display to ~/.config/kanshi/config.
 # Laptop alone: the panel. Panel + any monitor (HDMI): extend to the right.
-# `extend`, `single` and `external` change this until the next plug or unplug.
+# The Displays panel (or extend / mirror / single / external) picks the layout;
+# it is remembered and put back on the next plug-in.
 
 profile laptop {
     output eDP-1 enable position 0,0
@@ -9,6 +10,6 @@ profile laptop {
 profile extend {
     output eDP-1 enable position 0,0
     output * enable
-    # Place the monitor right of the panel using the panel's real width.
-    exec /usr/local/share/dos/commands/extend right
+    # Last choice from Displays (extend right/left/above, mirror, one screen).
+    exec /usr/local/bin/dos-display-restore
 }
