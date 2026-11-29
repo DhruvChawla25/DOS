@@ -1,0 +1,39 @@
+name: Desktop
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  screenshots:
+    name: DOS desktop screenshots (headless sway)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Packages
+        run: |
+          pacman -Syu --noconfirm --needed git sudo sway foot grim jq python python-gobject python-cairo \
+            gtk3 gtk-layer-shell librsvg papirus-icon-theme inter-font adwaita-icon-theme ttf-dejavu \
+            noto-fonts thunar libnotify networkmanager bluez-utils libpulse playerctl brightnessctl
+      - uses: actions/checkout@v4
+      - name: Python compiles
+        run: python3 -m py_compile modules/25-desktop/files/ui/dosui/*.py modules/25-desktop/files/bin/dos-ui
+      - name: Screenshots
+        run: |
+          useradd -m dhruv
+          install -d -m755 /usr/share/dos/wallpapers
+          cp modules/25-desktop/files/wallpapers/*.svg /usr/share/dos/wallpapers/
+          cp modules/25-desktop/files/dos-logo.svg /usr/share/dos/
+          cp modules/25-desktop/files/applications/*.desktop /usr/share/applications/
+          chown -R dhruv: .
+          runuser -u dhruv -- bash tests/desktop/screenshots.sh "$PWD/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desktop-screenshots
+          path: shots/
