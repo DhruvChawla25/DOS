@@ -8,9 +8,12 @@ say() { echo "DOS-E2E: $*"; }
 end() { say "live done"; sync; sleep 2; systemctl poweroff; exit 0; }
 
 say "live system up, kernel $(uname -r)"
-[[ -d /sys/firmware/efi ]] && say "check live-uefi ok" || say "check live-uefi FAIL"
-command -v dos-install >/dev/null && [[ -x $(command -v dos-install) ]] \
-  && say "check dos-install-executable ok" || { say "check dos-install-executable FAIL"; end; }
+if [[ -d /sys/firmware/efi ]]; then say "check live-uefi ok"; else say "check live-uefi FAIL"; fi
+if command -v dos-install >/dev/null && [[ -x $(command -v dos-install) ]]; then
+  say "check dos-install-executable ok"
+else
+  say "check dos-install-executable FAIL"; end
+fi
 lsblk -o NAME,SIZE,FSTYPE,LABEL,PARTTYPENAME
 
 # Must refuse what it must refuse, on the real-shaped disk.

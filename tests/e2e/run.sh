@@ -59,8 +59,11 @@ losetup -d "$dev"
 fail=0
 if diff -u before.txt after.txt; then echo "DOS-E2E: check partitions-1-6-unchanged ok"
 else echo "DOS-E2E: check partitions-1-6-unchanged FAIL"; fail=1; fi
-grep -q 'First sector: 1320511488 ' <<<"$p7" && grep -qi '4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709' <<<"$p7" \
-  && echo "DOS-E2E: check p7-in-free-space ok" || { echo "DOS-E2E: check p7-in-free-space FAIL"; echo "$p7"; fail=1; }
+if grep -q 'First sector: 1320511488 ' <<<"$p7" && grep -qi '4F68BCE3-E8CD-4DB1-96E7-FBCAF984B709' <<<"$p7"; then
+  echo "DOS-E2E: check p7-in-free-space ok"
+else
+  echo "DOS-E2E: check p7-in-free-space FAIL"; echo "$p7"; fail=1
+fi
 
 echo "== 4. boot the disk alone: OVMF -> GRUB on the ESP -> DOS"
 qemu boot.log 20
@@ -74,4 +77,4 @@ grep -q 'DOS-E2E: boot done' results.txt || { echo "installed DOS did not finish
 if grep -E 'check .* FAIL' results.txt; then fail=1; fi
 # thermald needs real Intel thermal hardware; it may fail in a VM.
 if grep 'failed-unit' results.txt | grep -v -E 'thermald' ; then fail=1; fi
-(( fail == 0 )) && echo "E2E PASSED" || { echo "E2E FAILED"; exit 1; }
+if (( fail == 0 )); then echo "E2E PASSED"; else echo "E2E FAILED"; exit 1; fi
