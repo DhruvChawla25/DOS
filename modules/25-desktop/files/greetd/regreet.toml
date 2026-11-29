@@ -1,0 +1,28 @@
+# DOS login screen (ReGreet). Installed by modules/25-desktop.
+[background]
+path = "/usr/share/dos/wallpapers/login.png"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = true
+cursor_theme_name = "Adwaita"
+font_name = "Inter 12"
+icon_theme_name = "Papirus-Dark"
+theme_name = "Adwaita"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[appearance]
+greeting_msg = "Welcome to DOS"
+
+[widget.clock]
+format = "%A %-d %B   %H:%M"
+resolution = "500ms"
+label_width = 300
+
+# The same environment the DOS session sets (in case "sway" is picked instead).
+[env]
+XDG_CURRENT_DESKTOP = "sway"
+_JAVA_AWT_WM_NONREPARENTING = "1"

@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""dos-ui COMMAND — talk to the DOS desktop.
+
+Commands: start, control, wifi, bluetooth, sound, power, menu, calendar,
+overview, settings [page], displays, wallpaper, about, show-desktop,
+minimize, refresh, close, quit."""
+import os
+import socket
+import sys
+
+path = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or "/tmp", "dos-ui.sock")
+args = sys.argv[1:]
+if not args or args[0] in ("-h", "--help", "help"):
+    print(__doc__)
+    sys.exit(0)
+try:
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+        s.settimeout(3)
+        s.connect(path)
+        s.sendall((" ".join(args) + "\n").encode())
+        reply = s.recv(4096).decode().strip()
+except OSError:
+    print("dos-ui: the DOS desktop isn't running", file=sys.stderr)
+    sys.exit(1)
+if reply.startswith("error"):
+    print("dos-ui: " + reply, file=sys.stderr)
+    sys.exit(1)

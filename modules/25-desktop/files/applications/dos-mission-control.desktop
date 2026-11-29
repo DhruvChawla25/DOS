@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Mission Control
+Comment=See every window on every screen and move them
+Exec=dos-ui overview
+Icon=preferences-system-windows
+Type=Application
+Categories=System;

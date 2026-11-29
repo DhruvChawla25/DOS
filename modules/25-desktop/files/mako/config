@@ -1,0 +1,22 @@
+# DOS notifications (mako). Installed by modules/25-desktop.
+font=Inter 11
+background-color=#1e1e24f2
+text-color=#f2f2f7
+border-color=#ffffff1a
+border-size=1
+border-radius=14
+padding=12
+margin=10
+width=360
+max-icon-size=48
+default-timeout=6000
+anchor=top-right
+layer=overlay
+progress-color=over #0a84ff
+
+[urgency=critical]
+border-color=#ff453a
+default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1
