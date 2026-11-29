@@ -44,6 +44,7 @@ for _ in $(seq 50); do ui ping >/dev/null 2>&1 && break; sleep 0.2; done
 shot() { sleep "${2:-1.5}"; grim -o HEADLESS-1 "$OUT/$1.png"; echo "shot: $1"; }
 both() { sleep "${2:-1.5}"; grim "$OUT/$1.png"; echo "shot: $1"; }
 
+swaymsg -q "focus output HEADLESS-1"
 shot 01-desktop 3
 ui start;     shot 02-start-menu;    ui close
 ui control;   shot 03-control-centre; ui close
