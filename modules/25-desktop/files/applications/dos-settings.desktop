@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Settings
+Comment=Wi-Fi, Bluetooth, sound, displays, wallpaper and more
+Exec=dos-ui settings
+Icon=preferences-system
+Type=Application
+Categories=Settings;
+Keywords=wifi;bluetooth;sound;display;monitor;wallpaper;power;

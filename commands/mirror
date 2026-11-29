@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# help: show the same picture on the laptop screen and the HDMI monitor
+set -euo pipefail
+
+die() { echo "mirror: $*" >&2; exit 1; }
+[[ -n ${SWAYSOCK:-} ]] || die "start the display first"
+command -v wl-mirror >/dev/null || die "wl-mirror isn't installed (dos-update --only display)"
+
+outs=$(swaymsg -t get_outputs) || die "can't reach sway"
+panel='^(eDP|LVDS)'
+int=$(jq -r --arg p "$panel" 'first(.[] | select(.name | test($p)) | .name) // empty' <<<"$outs")
+ext=$(jq -r --arg p "$panel" 'first(.[] | select(.name | test($p) | not) | .name) // empty' <<<"$outs")
+[[ -n $int ]] || die "laptop screen not found"
+[[ -n $ext ]] || die "no external monitor connected"
+
+# Both on, side by side (the monitor shows the laptop screen through wl-mirror).
+swaymsg -q "output $int enable; output $ext enable" || die "sway refused to enable $ext"
+iw=$(swaymsg -t get_outputs | jq -r --arg n "$int" '.[] | select(.name == $n) | .rect.width')
+swaymsg -q "output $int position 0 0; output $ext position $iw 0" || die "sway refused the layout"
+
+# Bring every window on the monitor over to the laptop screen, so it's mirrored.
+while IFS= read -r ws; do
+  [[ -n $ws ]] && swaymsg -q "workspace \"$ws\"; move workspace to output $int"
+done < <(swaymsg -t get_workspaces | jq -r --arg e "$ext" '.[] | select(.output == $e) | .name')
+swaymsg -q "focus output $int"
+
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/dos"
+echo mirror > "${XDG_CONFIG_HOME:-$HOME/.config}/dos/display-mode"
+pkill -x wl-mirror 2>/dev/null || true
+# Detached, so it keeps running after this command (and the DOS Shell) ends.
+swaymsg -q "exec wl-mirror --fullscreen-output $ext $int" || die "couldn't start wl-mirror"
+echo "Mirroring the laptop screen ($int) on $ext. Type 'extend' to stop."

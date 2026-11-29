@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=DOS
+Comment=The DOS desktop
+Exec=/usr/local/bin/dos-session
+Type=Application
+DesktopNames=sway

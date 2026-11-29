@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=DOS Shell
+Comment=Type commands: chrome, spotify, games, help
+Exec=foot --app-id dos-shell -- dos-shell
+Icon=utilities-terminal
+Type=Application
+Categories=System;TerminalEmulator;
+Keywords=terminal;command;shell;

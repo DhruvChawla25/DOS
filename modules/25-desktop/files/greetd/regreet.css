@@ -1,0 +1,20 @@
+/* DOS login screen look (ReGreet, GTK4). Installed by modules/25-desktop. */
+window { background-color: #0b1026; }
+frame, .background frame {
+  background-color: rgba(24, 24, 30, 0.82);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  padding: 28px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+label { color: #f2f2f7; }
+entry, combobox button, dropdown button {
+  border-radius: 10px;
+  min-height: 38px;
+}
+button.suggested-action {
+  background: #0a84ff;
+  color: white;
+  border-radius: 10px;
+  min-height: 38px;
+}

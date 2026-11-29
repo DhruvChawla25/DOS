@@ -1,0 +1,8 @@
+# DOS login (greetd). Installed by modules/25-desktop.
+# ReGreet draws the login screen inside cage; it starts the DOS session.
+[terminal]
+vt = 1
+
+[default_session]
+command = "cage -s -mlast -- regreet"
+user = "greeter"

@@ -1,0 +1,219 @@
+/* DOS desktop look: dark, translucent, rounded (macOS-like), blue accent. */
+@define-color dos_accent #0a84ff;
+@define-color dos_panel rgba(30, 30, 36, 0.97);
+@define-color dos_text #f2f2f7;
+@define-color dos_dim rgba(235, 235, 245, 0.6);
+@define-color dos_hover rgba(255, 255, 255, 0.09);
+@define-color dos_line rgba(255, 255, 255, 0.10);
+
+* { font-family: "Inter", "Noto Sans", sans-serif; }
+
+window.background, window.dos-popup-window, window.dos-backdrop,
+window.dos-topbar-window, window.dos-desktop-window { background: transparent; }
+/* Layer-shell windows have no frame: drop GTK's window shadow. */
+window.dos-popup-window decoration, window.dos-backdrop decoration, window.dos-overview decoration {
+  box-shadow: none; border: none; margin: 0; background: transparent;
+}
+
+/* ---- Top bar ---------------------------------------------------------------- */
+.dos-topbar {
+  background: rgba(18, 18, 24, 0.72);
+  color: @dos_text;
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 13px;
+}
+.dos-bar-button {
+  color: @dos_text;
+  padding: 2px 9px;
+  min-height: 22px;
+  margin: 2px 0;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.dos-bar-button:hover { background: rgba(255, 255, 255, 0.14); }
+.dos-logo-button { padding: 2px 10px; }
+.dos-app-name { font-weight: 700; color: @dos_text; }
+.dos-clock label { font-weight: 500; }
+
+/* ---- Taskbar ------------------------------------------------------------------- */
+.dos-taskbar {
+  background: rgba(24, 24, 30, 0.88);
+  border-top: 1px solid @dos_line;
+  min-height: 44px;
+  padding: 0 6px;
+  color: @dos_text;
+}
+.dos-start, .dos-task, .dos-task-icon {
+  color: @dos_text;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 8px;
+  margin: 4px 0;
+  padding: 2px 10px;
+}
+.dos-start { padding: 2px 12px 2px 8px; }
+.dos-start-label { font-weight: 700; }
+.dos-start:hover, .dos-task:hover, .dos-task-icon:hover { background: @dos_hover; }
+.dos-task { border-bottom: 3px solid transparent; border-radius: 8px 8px 4px 4px; min-width: 130px; }
+.dos-task.focused { background: rgba(255, 255, 255, 0.12); border-bottom-color: @dos_accent; }
+.dos-task.minimized { opacity: 0.55; }
+.dos-task-label { font-size: 12px; }
+.dos-show-desktop {
+  min-width: 6px; padding: 0; margin: 6px 4px; border-radius: 3px; border: none;
+  background: transparent; border-left: 1px solid @dos_line; box-shadow: none;
+}
+.dos-show-desktop:hover { background: rgba(255, 255, 255, 0.25); }
+
+/* ---- Panels (dropdowns, Control Centre, Start) ------------------------------------- */
+.dos-panel {
+  background: @dos_panel;
+  color: @dos_text;
+  border: 1px solid @dos_line;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 2px 2px 2px 2px;
+  box-shadow: none;
+}
+.dos-title { font-size: 15px; font-weight: 700; color: @dos_text; }
+.dos-big { font-size: 26px; font-weight: 800; color: @dos_text; }
+.dos-section {
+  font-size: 11px; font-weight: 700; color: @dos_dim;
+  margin-top: 8px; margin-bottom: 2px;
+}
+.dos-dim { color: @dos_dim; font-size: 12px; }
+.dos-status { color: #ffd60a; font-size: 12px; }
+.dos-header { margin-bottom: 4px; }
+
+.dos-row {
+  color: @dos_text; border: none; background: transparent; box-shadow: none;
+  border-radius: 9px; padding: 6px 8px;
+}
+.dos-row:hover { background: @dos_hover; }
+.dos-row.active .dos-row-icon { color: @dos_accent; }
+.dos-row.danger:hover { background: rgba(255, 69, 58, 0.25); }
+.dos-row-title { font-size: 13px; color: @dos_text; }
+.dos-row-sub { font-size: 11px; color: @dos_dim; }
+.dos-inline { padding: 6px 8px 10px 36px; }
+
+.dos-link, .dos-icon-button {
+  color: @dos_accent; border: none; background: transparent; box-shadow: none;
+  padding: 4px 6px; border-radius: 6px; font-size: 12px;
+}
+.dos-icon-button { color: @dos_text; }
+.dos-link:hover, .dos-icon-button:hover { background: @dos_hover; }
+
+.dos-button {
+  color: @dos_text; background: rgba(255, 255, 255, 0.12); border: none; box-shadow: none;
+  border-radius: 8px; padding: 5px 14px;
+}
+.dos-button:hover { background: rgba(255, 255, 255, 0.2); }
+.dos-button.suggested { background: @dos_accent; color: white; }
+.dos-button.suggested:hover { background: #3a9bff; }
+
+.dos-round {
+  color: @dos_text; background: rgba(255, 255, 255, 0.10); border: none; box-shadow: none;
+  border-radius: 999px; padding: 8px; min-width: 20px; min-height: 20px;
+}
+.dos-round:hover { background: rgba(255, 255, 255, 0.2); }
+
+entry {
+  background: rgba(0, 0, 0, 0.35); color: @dos_text; border-radius: 8px;
+  border: 1px solid @dos_line; padding: 4px 10px; min-height: 26px; box-shadow: none;
+}
+entry:focus { border-color: @dos_accent; }
+
+/* Control Centre */
+.dos-tile {
+  background: rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 0;
+}
+.dos-tile-main, .dos-tile-more {
+  color: @dos_text; border: none; background: transparent; box-shadow: none; padding: 9px 10px;
+  border-radius: 14px;
+}
+.dos-tile-more { padding: 9px 6px; }
+.dos-tile-main:hover, .dos-tile-more:hover { background: @dos_hover; }
+.dos-tile-icon {
+  background: rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 7px; min-width: 18px;
+}
+.dos-tile.on .dos-tile-icon { background: @dos_accent; color: white; }
+.dos-card { background: rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 10px 12px; }
+
+scale trough { background: rgba(255, 255, 255, 0.18); border-radius: 999px; min-height: 6px; }
+scale highlight { background: white; border-radius: 999px; }
+scale slider {
+  background: white; min-width: 18px; min-height: 18px; border-radius: 999px; border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); margin: -7px;
+}
+
+/* Start menu */
+.dos-app-tile {
+  color: @dos_text; border: none; background: transparent; box-shadow: none;
+  border-radius: 10px; padding: 10px 4px;
+}
+.dos-app-tile:hover { background: @dos_hover; }
+.dos-tile-label { font-size: 12px; }
+.dos-start-foot { border-top: 1px solid @dos_line; padding-top: 10px; }
+
+/* ---- Desktop -------------------------------------------------------------------------- */
+.dos-desk-icon { border-radius: 10px; padding: 6px 2px; }
+.dos-desk-icon:hover { background: rgba(255, 255, 255, 0.12); }
+.dos-desk-icon.selected { background: rgba(10, 132, 255, 0.40); }
+.dos-desk-label {
+  color: white; font-size: 12px; font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+/* ---- Mission Control --------------------------------------------------------------------- */
+window.dos-overview { background: rgba(8, 8, 14, 0.90); }
+.dos-overview-root { padding: 28px 36px; color: @dos_text; background: rgba(8, 8, 14, 0.90); }
+.dos-mc-column {
+  background: rgba(255, 255, 255, 0.05); border: 2px solid transparent;
+  border-radius: 18px; padding: 16px;
+}
+.dos-mc-column.focused { border-color: rgba(10, 132, 255, 0.6); }
+.dos-mc-shot { border-radius: 10px; margin-bottom: 6px; }
+.dos-mc-button {
+  color: @dos_text; border: none; box-shadow: none; padding: 0;
+  background: transparent; border-radius: 12px;
+}
+.dos-mc-card {
+  background: rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 8px 10px;
+}
+.dos-mc-button:hover .dos-mc-card { background: rgba(255, 255, 255, 0.16); }
+.dos-mc-card.focused { border-left: 3px solid @dos_accent; }
+
+/* ---- Settings window ------------------------------------------------------------------------ */
+window.dos-settings, .dos-settings scrolledwindow, .dos-settings viewport { background: #1c1c21; color: @dos_text; }
+.dos-sidebar { background: #25252b; padding: 10px 6px; border-right: 1px solid @dos_line; }
+.dos-sidebar row { border-radius: 8px; margin: 1px 4px; }
+.dos-sidebar row:selected { background: @dos_accent; color: white; }
+.dos-side-row { padding: 8px 10px; }
+.dos-page { padding: 24px 32px; }
+.dos-mode {
+  color: @dos_text; border: 2px solid transparent; background: rgba(255, 255, 255, 0.07);
+  box-shadow: none; border-radius: 14px; padding: 12px 6px;
+}
+.dos-mode:hover { background: rgba(255, 255, 255, 0.12); }
+.dos-mode.active { border-color: @dos_accent; background: rgba(10, 132, 255, 0.18); }
+.dos-thumb {
+  border: 3px solid transparent; border-radius: 12px; padding: 4px; background: transparent;
+  box-shadow: none; color: @dos_text;
+}
+.dos-thumb:hover { background: @dos_hover; }
+.dos-thumb.active { border-color: @dos_accent; }
+.dos-key {
+  font-family: "Inter", monospace; font-weight: 700; font-size: 12px;
+  background: rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 3px 8px;
+}
+
+menu, .menu, .context-menu {
+  background: @dos_panel; color: @dos_text; border-radius: 10px; padding: 4px;
+  border: 1px solid @dos_line;
+}
+menu menuitem { padding: 6px 12px; border-radius: 6px; }
+menu menuitem:hover { background: @dos_accent; color: white; }
+tooltip { background: rgba(20, 20, 26, 0.96); color: @dos_text; border-radius: 8px; }
