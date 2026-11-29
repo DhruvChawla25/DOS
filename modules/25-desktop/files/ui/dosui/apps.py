@@ -18,6 +18,14 @@ _by_id = {}
 _by_wmclass = {}
 
 
+def desktop_app(app_id):
+    """The installed app with this .desktop id, or None (PyGObject raises instead)."""
+    try:
+        return Gio.DesktopAppInfo.new(app_id)
+    except TypeError:
+        return None
+
+
 def all_apps():
     """Visible apps sorted by name."""
     apps = [a for a in Gio.AppInfo.get_all() if a.should_show()]
@@ -104,7 +112,7 @@ def pins():
         pass
     seen, ids = set(), []
     for i in DEFAULT_PINS:
-        app = Gio.DesktopAppInfo.new(i)
+        app = desktop_app(i)
         # One Files and one Spotify even when several are installed.
         if app and app.get_display_name() not in seen:
             seen.add(app.get_display_name())

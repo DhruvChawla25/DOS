@@ -1,7 +1,7 @@
 """The desktop: wallpaper on every screen, icons on the laptop screen."""
 import os
 
-from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, GtkLayerShell as L
+from gi.repository import Gdk, GdkPixbuf, GLib, Gtk, GtkLayerShell as L
 
 from . import apps, system
 from .layer import add_class, icon, label, make_layer
@@ -178,7 +178,7 @@ class Desktop(Gtk.Window):
             return
         items = []
         for aid in apps.pins():
-            app = Gio.DesktopAppInfo.new(aid)
+            app = apps.desktop_app(aid)
             if not app:
                 continue
             items.append(DesktopIcon(self, apps.image(app.get_icon(), 48), app.get_display_name(),
@@ -197,7 +197,7 @@ class Desktop(Gtk.Window):
 
     def _icon_menu(self, ev, app_id):
         menu = Gtk.Menu()
-        app = Gio.DesktopAppInfo.new(app_id)
+        app = apps.desktop_app(app_id)
         for text, fn in (("Open", lambda: app and apps.launch(app)),
                          ("Remove from desktop", lambda: (apps.unpin(app_id), self.app.reload_desktops()))):
             it = Gtk.MenuItem(label=text)
