@@ -5,8 +5,13 @@
 #   - Super+Shift+E in sway leaves it cleanly; you stay at the text console.
 #   - If sway fails 3 times in a row, the login stays at the text console.
 #   - touch ~/.config/dos/no-display to never start it automatically.
+#   - Not used once the login screen (greetd) is enabled: it starts sway.
 
 [ "$(tty)" = /dev/tty1 ] || return 0
+# The DOS login screen (greetd) owns tty1 once it is enabled, and it sources
+# this file for its own greeter session too: starting sway here would replace
+# the login screen with an empty sway as "greeter".
+[ -e /etc/systemd/system/display-manager.service ] && return 0
 [ -z "${WAYLAND_DISPLAY:-}" ] && [ -z "${DISPLAY:-}" ] || return 0
 [ "${DOS_TEST:-0}" = 1 ] && return 0
 [ -e "$HOME/.config/dos/no-display" ] && return 0
